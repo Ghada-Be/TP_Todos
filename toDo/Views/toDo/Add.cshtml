@@ -1,0 +1,36 @@
+﻿@model toDo.ViewModels.toDoAddVM
+
+<h2>Ajouter un Todo</h2>
+
+<form method="post">
+
+    <div class="mb-3">
+        <input asp-for="Libelle" class="form-control" placeholder="Libellé" />
+        <span asp-validation-for="Libelle" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <input asp-for="DateLimite" type="date" class="form-control" />
+        <span asp-validation-for="DateLimite" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <select asp-for="Statut" class="form-control">
+            <option value="">-- Sélectionner --</option>
+            <option value="0">En cours</option>
+            <option value="1">Terminé</option>
+        </select>
+        <span asp-validation-for="Statut" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <textarea asp-for="Description" class="form-control" placeholder="Description"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <button class="btn btn-primary">Ajouter</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
